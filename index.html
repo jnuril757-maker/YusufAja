@@ -1,666 +1,1890 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Yusuf Maulana | AgroBerjaya</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    scroll-behavior:smooth;
-    font-family:'Poppins',sans-serif;
-}
-
-body{
-    background:#f7fff4;
-    color:#173817;
-    overflow-x:hidden;
-}
-
-/* SCROLLBAR */
-
-::-webkit-scrollbar{
-    width:10px;
-}
-
-::-webkit-scrollbar-thumb{
-    background:linear-gradient(#c9ff52,#4d9a2a);
-    border-radius:20px;
-}
-
-/* NAVBAR */
-
-nav{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    z-index:999;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:18px 8%;
-    background:rgba(255,255,255,0.75);
-    backdrop-filter:blur(15px);
-    border-bottom:1px solid rgba(255,255,255,0.3);
-}
-
-.logo{
-    font-size:1.4rem;
-    font-weight:800;
-    color:#1b5e20;
-}
-
-.menu a{
-    text-decoration:none;
-    color:#214221;
-    margin-left:25px;
-    font-weight:600;
-    transition:0.3s;
-}
-
-.menu a:hover{
-    color:#d9b300;
-}
-
-/* HERO */
-
-header{
-    min-height:100vh;
-    background:
-    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.45)),
-    url('foto-bersama.jpg');
-    background-size:cover;
-    background-position:center;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    position:relative;
-    padding:30px;
-}
-
-.hero{
-    max-width:900px;
-    color:white;
-    animation:fadeUp 1s ease;
-}
-
-.hero img{
-    width:170px;
-    height:170px;
-    border-radius:50%;
-    object-fit:cover;
-    border:5px solid white;
-    box-shadow:0 10px 35px rgba(0,0,0,0.4);
-    margin-bottom:25px;
-}
-
-.badge{
-    display:inline-block;
-    padding:10px 18px;
-    border-radius:999px;
-    background:rgba(255,255,255,0.18);
-    backdrop-filter:blur(10px);
-    margin-bottom:20px;
-    font-weight:600;
-}
-
-.hero h1{
-    font-size:clamp(3rem,7vw,6rem);
-    line-height:1;
-    margin-bottom:18px;
-    font-weight:800;
-}
-
-.hero p{
-    font-size:1.2rem;
-    opacity:0.95;
-    margin-bottom:35px;
-}
-
-.hero-btn{
-    display:inline-block;
-    padding:15px 28px;
-    border-radius:999px;
-    text-decoration:none;
-    font-weight:700;
-    margin:8px;
-    transition:0.3s;
-}
-
-.btn-primary{
-    background:#d9ff63;
-    color:#173817;
-}
-
-.btn-secondary{
-    border:2px solid white;
-    color:white;
-}
-
-.hero-btn:hover{
-    transform:translateY(-5px);
-}
-
-/* SECTION */
-
-section{
-    padding:110px 8%;
-}
-
-.section-title{
-    text-align:center;
-    font-size:2.8rem;
-    margin-bottom:15px;
-    color:#1b5e20;
-    font-weight:800;
-}
-
-.section-subtitle{
-    text-align:center;
-    max-width:700px;
-    margin:auto;
-    margin-bottom:55px;
-    color:#557055;
-}
-
-/* ABOUT */
-
-.about{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:40px;
-    align-items:center;
-}
-
-.about-image img{
-    width:100%;
-    border-radius:35px;
-    box-shadow:0 20px 50px rgba(0,0,0,0.15);
-}
-
-.about-content{
-    background:white;
-    padding:45px;
-    border-radius:35px;
-    box-shadow:0 15px 45px rgba(0,0,0,0.08);
-}
-
-.about-content h3{
-    font-size:2rem;
-    color:#1b5e20;
-    margin-bottom:18px;
-}
-
-.stats{
-    margin-top:30px;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.stat{
-    background:#f2ffd8;
-    padding:20px;
-    border-radius:25px;
-    text-align:center;
-}
-
-.stat h2{
-    color:#1b5e20;
-    font-size:2rem;
-}
-
-/* SKILLS */
-
-.skills{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-}
-
-.skill-card{
-    background:white;
-    padding:35px;
-    border-radius:30px;
-    text-align:center;
-    box-shadow:0 15px 40px rgba(0,0,0,0.08);
-    transition:0.4s;
-}
-
-.skill-card:hover{
-    transform:translateY(-10px);
-}
-
-.skill-icon{
-    font-size:3rem;
-    margin-bottom:18px;
-}
-
-.skill-card h3{
-    margin-bottom:12px;
-    color:#1b5e20;
-}
-
-/* GALLERY */
-
-.gallery{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:24px;
-}
-
-.gallery-item{
-    position:relative;
-    overflow:hidden;
-    border-radius:30px;
-    min-height:320px;
-    box-shadow:0 18px 45px rgba(0,0,0,0.12);
-}
-
-.gallery-item img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition:0.6s;
-}
-
-.gallery-item:hover img{
-    transform:scale(1.1);
-}
-
-.overlay{
-    position:absolute;
-    inset:0;
-    background:linear-gradient(to top,rgba(0,0,0,0.8),rgba(0,0,0,0.1));
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-end;
-    padding:25px;
-    color:white;
-}
-
-.overlay h3{
-    font-size:1.5rem;
-    margin-bottom:8px;
-}
-
-/* PROJECT */
-
-.project-box{
-    background:linear-gradient(135deg,#173817,#5ca130);
-    padding:70px;
-    border-radius:40px;
-    text-align:center;
-    color:white;
-    box-shadow:0 20px 50px rgba(0,0,0,0.15);
-}
-
-.project-box h2{
-    font-size:3rem;
-    margin-bottom:18px;
-}
-
-/* CONTACT */
-
-.contact-box{
-    max-width:700px;
-    margin:auto;
-    background:white;
-    padding:55px;
-    border-radius:35px;
-    text-align:center;
-    box-shadow:0 18px 45px rgba(0,0,0,0.08);
-}
-
-.contact-box h2{
-    color:#1b5e20;
-    margin-bottom:15px;
-}
-
-.contact-btn{
-    display:inline-block;
-    margin-top:25px;
-    padding:16px 28px;
-    border-radius:999px;
-    background:#d7ff67;
-    color:#173817;
-    text-decoration:none;
-    font-weight:700;
-    transition:0.3s;
-}
-
-.contact-btn:hover{
-    background:#173817;
-    color:white;
-}
-
-/* FOOTER */
-
-footer{
-    margin-top:80px;
-    background:#102610;
-    color:white;
-    text-align:center;
-    padding:35px;
-}
-
-/* ANIMATION */
-
-@keyframes fadeUp{
-    from{
-        opacity:0;
-        transform:translateY(40px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-/* RESPONSIVE */
-
-@media(max-width:900px){
-
-    .about{
-        grid-template-columns:1fr;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio Yusuf Maulana — AgroBerjaya. Mahasiswa Agroteknologi yang fokus pada budidaya tanaman dan praktik agroteknologi modern." />
+  <meta name="theme-color" content="#07261a" />
+  <title>Yusuf Maulana — AgroBerjaya · Portfolio Agroteknologi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       1. TOKENS
+       ========================================================= */
+    :root {
+      --green-1000: #04190f;
+      --green-950: #07261a;
+      --green-900: #0c3a25;
+      --green-800: #114a30;
+      --green-700: #186b3e;
+      --green-600: #1f8a4c;
+      --green-500: #2bb673;
+      --green-400: #5ed09a;
+      --green-300: #9be7be;
+      --yellow-500: #f5c518;
+      --yellow-400: #ffd84d;
+      --yellow-300: #ffe48a;
+      --paper: #f4faf3;
+      --ink: #061b11;
+      --muted: #a9bdb1;
+
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-strong: rgba(255, 255, 255, 0.09);
+
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.18);
+      --shadow-md: 0 14px 30px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.36);
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-xl: 36px;
+
+      --container: 1200px;
+      --ease: cubic-bezier(.22,.8,.2,1);
+
+      --bg: linear-gradient(160deg, var(--green-1000) 0%, var(--green-950) 55%, var(--ink) 100%);
     }
 
-    .stats{
-        grid-template-columns:1fr;
+    /* =========================================================
+       2. RESET
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #eaf3ec;
+      background: var(--bg);
+      background-attachment: fixed;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    img { max-width: 100%; display: block; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; border: none; background: none; color: inherit; cursor: pointer; }
+    ::selection { background: var(--yellow-400); color: var(--ink); }
+
+    /* Slim scrollbar */
+    html { scrollbar-color: var(--green-500) var(--green-1000); scrollbar-width: thin; }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--green-1000); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--green-500), var(--yellow-500));
+      border-radius: 999px;
+      border: 2px solid var(--green-1000);
     }
 
-    .menu{
-        display:none;
+    /* =========================================================
+       3. AMBIENT (static, GPU-cheap)
+       ========================================================= */
+    .ambient {
+      position: fixed; inset: 0;
+      z-index: -10;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient::before,
+    .ambient::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.55;
+    }
+    .ambient::before {
+      width: 480px; height: 480px;
+      top: -120px; left: -120px;
+      background: radial-gradient(closest-side, rgba(43,182,115,0.55), transparent 70%);
+    }
+    .ambient::after {
+      width: 420px; height: 420px;
+      bottom: -120px; right: -120px;
+      background: radial-gradient(closest-side, rgba(245,197,24,0.40), transparent 70%);
     }
 
-    section{
-        padding:90px 6%;
+    /* =========================================================
+       4. LOADER (simple, with safety net)
+       ========================================================= */
+    .loader {
+      position: fixed; inset: 0;
+      z-index: 200;
+      background: var(--green-1000);
+      display: grid; place-items: center;
+      transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+    }
+    .loader.is-hidden,
+    .loader.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader__leaf {
+      width: 64px; height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--green-500), var(--yellow-400));
+      display: grid; place-items: center;
+      color: var(--ink);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.25);
+      animation: loaderPulse 1.4s ease-in-out infinite;
+    }
+    .loader__leaf svg { width: 32px; height: 32px; }
+    @keyframes loaderPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
     }
 
-    .project-box{
-        padding:45px 25px;
+    /* =========================================================
+       5. SCROLL PROGRESS
+       ========================================================= */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-400), var(--yellow-400));
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 80;
+      will-change: transform;
     }
 
-}
+    /* =========================================================
+       6. LAYOUT
+       ========================================================= */
+    .container {
+      width: min(100% - 2.5rem, var(--container));
+      margin-inline: auto;
+      position: relative;
+      z-index: 1;
+    }
+    .section { padding: clamp(72px, 9vw, 130px) 0; position: relative; }
+    .section--alt { background: rgba(7, 38, 26, 0.35); }
 
-</style>
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      color: var(--yellow-300);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px; height: 7px; border-radius: 999px;
+      background: var(--yellow-400);
+      box-shadow: 0 0 0 3px rgba(245,197,24,0.18);
+    }
+
+    .section-title {
+      font-family: "Playfair Display", "Poppins", serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 14px 0 12px;
+      color: var(--paper);
+    }
+    .section-title .accent {
+      background: linear-gradient(110deg, var(--yellow-400), var(--green-400) 60%, var(--yellow-300));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .section-title .italic {
+      font-family: "Instrument Serif", "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .section-lead {
+      max-width: 620px;
+      color: #cfe0d4;
+      font-size: 1rem;
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      margin-bottom: 50px;
+    }
+    .section-head--center {
+      align-items: center;
+      text-align: center;
+      margin-inline: auto;
+    }
+    .section-head--center .section-lead { margin-inline: auto; }
+
+    /* =========================================================
+       7. BUTTONS
+       ========================================================= */
+    .btn {
+      --bg: var(--yellow-400);
+      --fg: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      background: var(--bg);
+      color: var(--fg);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s ease, background 0.3s ease;
+      box-shadow: 0 8px 22px rgba(245, 197, 24, 0.28);
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(245, 197, 24, 0.36);
+    }
+    .btn .arrow { transition: transform 0.3s var(--ease); }
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--paper);
+      border: 1px solid var(--line-strong);
+      box-shadow: none;
+    }
+    .btn--ghost:hover {
+      background: var(--glass-strong);
+      border-color: rgba(245, 197, 24, 0.4);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .btn--green {
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(43, 182, 115, 0.30);
+    }
+    .btn--green:hover { box-shadow: 0 14px 32px rgba(43, 182, 115, 0.42); }
+
+    .btn--wa {
+      background: linear-gradient(135deg, #25d366, #1aa84e);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.30);
+    }
+    .btn--wa:hover { box-shadow: 0 14px 32px rgba(37, 211, 102, 0.42); }
+
+    /* =========================================================
+       8. NAVBAR
+       ========================================================= */
+    .nav {
+      position: fixed;
+      top: 12px; left: 0; right: 0;
+      z-index: 50;
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 14px 10px 16px;
+      border-radius: 999px;
+      background: rgba(7, 38, 26, 0.72);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .nav.is-scrolled .nav__inner {
+      background: rgba(4, 25, 15, 0.86);
+      box-shadow: var(--shadow-md);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 4px;
+    }
+    .brand__mark {
+      width: 36px; height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--green-500), var(--yellow-400));
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+    }
+    .brand__mark svg { width: 20px; height: 20px; }
+    .brand__text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand__name { font-size: 0.96rem; }
+    .brand__tag {
+      font-size: 0.64rem;
+      color: var(--yellow-300);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .nav__menu { display: flex; align-items: center; gap: 4px; }
+    .nav__link {
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      color: #d6e6da;
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+    .nav__link:hover { color: #fff; background: var(--glass); }
+    .nav__link.is-active {
+      color: var(--ink);
+      background: var(--yellow-400);
+      box-shadow: 0 6px 16px rgba(245,197,24,0.32);
+    }
+
+    .nav__cta { padding: 10px 16px; font-size: 0.84rem; }
+
+    .nav__toggle {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      align-items: center;
+      justify-content: center;
+    }
+    .nav__toggle span {
+      display: block;
+      width: 18px; height: 2px;
+      background: var(--paper);
+      border-radius: 2px;
+      position: relative;
+    }
+    .nav__toggle span::before,
+    .nav__toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px; height: 2px;
+      background: var(--paper);
+      border-radius: 2px;
+      transition: top 0.25s ease, transform 0.25s ease;
+    }
+    .nav__toggle span::before { top: -6px; }
+    .nav__toggle span::after  { top:  6px; }
+    .nav.is-open .nav__toggle span { background: transparent; }
+    .nav.is-open .nav__toggle span::before { top: 0; transform: rotate(45deg); }
+    .nav.is-open .nav__toggle span::after  { top: 0; transform: rotate(-45deg); }
+
+    /* =========================================================
+       9. HERO
+       ========================================================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 0 80px;
+      overflow: hidden;
+    }
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(36px, 5vw, 80px);
+      align-items: center;
+    }
+    .hero__title {
+      font-family: "Playfair Display", "Poppins", serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 18px 0 18px;
+      color: var(--paper);
+    }
+    .hero__title .accent {
+      background: linear-gradient(110deg, var(--yellow-400), var(--green-400) 55%, var(--yellow-300));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero__title .italic {
+      font-family: "Instrument Serif", "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .hero__sub {
+      font-size: 1.02rem;
+      color: #cfe0d4;
+      max-width: 540px;
+      margin: 0 0 28px;
+    }
+    .hero__actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero__meta {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .meta-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--glass);
+      border: 1px solid var(--line);
+      transition: transform 0.3s var(--ease), background 0.3s ease, border-color 0.3s ease;
+    }
+    .meta-card:hover {
+      transform: translateY(-4px);
+      background: var(--glass-strong);
+      border-color: rgba(245, 197, 24, 0.4);
+    }
+    .meta-card__num {
+      font-family: "Playfair Display", serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--yellow-400), var(--green-400));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+    }
+    .meta-card__label {
+      font-size: 0.74rem;
+      color: #b8cdbf;
+      letter-spacing: 0.06em;
+      margin-top: 6px;
+    }
+
+    .hero__portrait-wrap { position: relative; }
+    .hero__portrait {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-lg);
+      background: linear-gradient(160deg, rgba(43, 182, 115, 0.20), rgba(245, 197, 24, 0.18));
+    }
+    .hero__portrait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,38,26,0) 50%, rgba(4,25,15,0.6) 100%);
+      pointer-events: none;
+    }
+    .hero__portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .hero__portrait:hover img { transform: scale(1.04); }
+    .hero__portrait-badge {
+      position: absolute;
+      bottom: 16px; left: 16px; right: 16px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(4, 25, 15, 0.65);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line-strong);
+    }
+    .hero__portrait-badge strong { font-weight: 600; font-size: 0.92rem; }
+    .hero__portrait-badge span {
+      font-size: 0.66rem;
+      color: var(--yellow-300);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       10. ABOUT
+       ========================================================= */
+    .about__grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(32px, 4vw, 64px);
+      align-items: center;
+    }
+    .about__media {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 5 / 6;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--line-strong);
+      background: rgba(0,0,0,0.2);
+    }
+    .about__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+    .about__media:hover img { transform: scale(1.04); }
+    .about__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,38,26,0) 55%, rgba(4,25,15,0.5) 100%);
+      pointer-events: none;
+    }
+    .about__chip {
+      position: absolute;
+      bottom: 18px; left: 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(4, 25, 15, 0.7);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 260px;
+      z-index: 2;
+    }
+    .about__chip-icon {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--yellow-400), var(--green-400));
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .about__chip-text { font-size: 0.84rem; line-height: 1.3; }
+    .about__chip-text strong { display: block; font-weight: 600; }
+
+    .about__copy p {
+      color: #cfe0d4;
+      font-size: 1.02rem;
+      margin: 0 0 16px;
+    }
+    .about__highlights {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .about__highlight {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--glass);
+      border: 1px solid var(--line);
+      transition: transform 0.3s var(--ease), background 0.3s ease, border-color 0.3s ease;
+    }
+    .about__highlight:hover {
+      transform: translateY(-3px);
+      background: var(--glass-strong);
+      border-color: rgba(94, 208, 154, 0.4);
+    }
+    .about__highlight strong {
+      display: block;
+      font-weight: 500;
+      color: var(--yellow-300);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .about__highlight span { font-size: 0.94rem; color: #e7f1e9; }
+
+    /* =========================================================
+       11. SKILLS
+       ========================================================= */
+    .skills__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .skill {
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      transition: transform 0.4s var(--ease), border-color 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+    }
+    .skill:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 197, 24, 0.4);
+      box-shadow: var(--shadow-md);
+    }
+    .skill__icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green-500), var(--yellow-400));
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+      margin-bottom: 18px;
+    }
+    .skill__icon svg { width: 24px; height: 24px; }
+    .skill__title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.35rem;
+      margin: 0 0 8px;
+      color: var(--paper);
+    }
+    .skill__desc {
+      color: #cfe0d4;
+      font-size: 0.94rem;
+      margin: 0 0 20px;
+    }
+    .skill__bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      overflow: hidden;
+      position: relative;
+    }
+    .skill__bar-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green-400), var(--yellow-400));
+      transition: width 1.2s var(--ease);
+    }
+    .skill__meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       12. GALLERY
+       ========================================================= */
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 170px;
+      gap: 14px;
+    }
+    .gallery__item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.4s var(--ease), box-shadow 0.4s ease, border-color 0.4s ease;
+      padding: 0;
+      background: rgba(0,0,0,0.2);
+    }
+    .gallery__item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(245, 197, 24, 0.4);
+    }
+    .gallery__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+    .gallery__item:hover img { transform: scale(1.06); }
+    .gallery__item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,38,26,0) 35%, rgba(4,25,15,0.78) 100%);
+      pointer-events: none;
+    }
+    .gallery__caption {
+      position: absolute;
+      bottom: 18px; left: 18px; right: 18px;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      color: #fff;
+      text-align: left;
+    }
+    .gallery__caption h4 {
+      margin: 0 0 3px;
+      font-family: "Playfair Display", serif;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+    .gallery__caption span {
+      font-size: 0.7rem;
+      color: var(--yellow-300);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .gallery__caption-tag {
+      width: 36px; height: 36px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.25);
+      flex-shrink: 0;
+      transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    }
+    .gallery__item:hover .gallery__caption-tag {
+      background: var(--yellow-400);
+      color: var(--ink);
+      transform: rotate(-45deg);
+    }
+    .gallery__item--lg { grid-column: span 7; grid-row: span 2; }
+    .gallery__item--md { grid-column: span 5; grid-row: span 1; }
+    .gallery__item--sm { grid-column: span 4; grid-row: span 1; }
+    .gallery__item--md-bottom { grid-column: span 8; grid-row: span 1; }
+
+    /* =========================================================
+       13. PROJECT
+       ========================================================= */
+    .project {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(32px, 4vw, 64px);
+      align-items: center;
+      padding: clamp(32px, 4vw, 50px);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(80% 60% at 100% 0%, rgba(245, 197, 24, 0.16), transparent 65%),
+        radial-gradient(80% 60% at 0% 100%, rgba(43, 182, 115, 0.18), transparent 70%),
+        linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+    }
+    .project__media {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--line-strong);
+      background: rgba(0,0,0,0.25);
+    }
+    .project__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+    .project__media:hover img { transform: scale(1.04); }
+    .project__media-tag {
+      position: absolute;
+      top: 14px; left: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--yellow-400);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      z-index: 2;
+    }
+    .project__media-meta {
+      position: absolute;
+      bottom: 14px; left: 14px; right: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(4, 25, 15, 0.7);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      z-index: 2;
+    }
+    .project__media-meta strong { font-weight: 600; }
+    .project__media-meta span {
+      font-size: 0.66rem;
+      color: var(--yellow-300);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .project__title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      margin: 12px 0;
+      color: var(--paper);
+      line-height: 1.2;
+    }
+    .project__desc {
+      color: #cfe0d4;
+      margin: 0 0 22px;
+    }
+    .project__steps {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .project__step {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--glass);
+      border: 1px solid var(--line);
+    }
+    .project__step h5 {
+      margin: 0 0 4px;
+      font-size: 0.86rem;
+      color: var(--yellow-300);
+      letter-spacing: 0.04em;
+    }
+    .project__step p {
+      margin: 0;
+      color: #d6e6da;
+      font-size: 0.92rem;
+    }
+    .project__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .project__tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      font-size: 0.74rem;
+      color: #d6e6da;
+    }
+
+    /* =========================================================
+       14. CONTACT
+       ========================================================= */
+    .contact {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(32px, 4vw, 64px);
+      align-items: center;
+    }
+    .contact__lead {
+      color: #cfe0d4;
+      font-size: 1rem;
+      margin: 0 0 22px;
+    }
+    .contact__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .contact__item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--glass);
+      border: 1px solid var(--line);
+    }
+    .contact__item-icon {
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--yellow-400), var(--green-400));
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .contact__item strong { display: block; font-weight: 600; font-size: 0.94rem; }
+    .contact__item span { font-size: 0.82rem; color: #cfe0d4; }
+    .contact__card {
+      padding: clamp(28px, 3vw, 40px);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(80% 60% at 100% 0%, rgba(245, 197, 24, 0.18), transparent 65%),
+        radial-gradient(80% 60% at 0% 100%, rgba(43, 182, 115, 0.20), transparent 70%),
+        linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .contact__card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      margin: 10px 0 8px;
+    }
+    .contact__card p {
+      color: #cfe0d4;
+      margin: 0 0 20px;
+    }
+    .contact__card .btn { width: 100%; justify-content: center; }
+    .contact__card .btn + .btn { margin-top: 10px; }
+
+    /* =========================================================
+       15. FOOTER
+       ========================================================= */
+    .footer {
+      padding: 70px 0 28px;
+      border-top: 1px solid var(--line);
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 36px;
+      margin-bottom: 50px;
+    }
+    .footer__about p {
+      color: #b8cdbf;
+      max-width: 320px;
+      margin-top: 14px;
+    }
+    .footer__col h5 {
+      margin: 0 0 14px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--yellow-300);
+      font-weight: 500;
+    }
+    .footer__col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .footer__col a {
+      color: #cfe0d4;
+      transition: color 0.25s ease;
+      font-size: 0.9rem;
+    }
+    .footer__col a:hover { color: var(--yellow-400); }
+    .footer__bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: #b8cdbf;
+      font-size: 0.84rem;
+    }
+    .footer__heart { color: var(--yellow-400); }
+
+    /* =========================================================
+       16. LIGHTBOX
+       ========================================================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(4, 25, 15, 0.86);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    }
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.3s ease, visibility 0s;
+    }
+    .lightbox__inner {
+      position: relative;
+      width: min(100%, 1000px);
+      max-height: calc(100vh - 50px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox__frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-lg);
+      background: rgba(0,0,0,0.4);
+    }
+    .lightbox__img {
+      display: block;
+      width: 100%;
+      max-height: calc(100vh - 180px);
+      object-fit: contain;
+    }
+    .lightbox__caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 6px;
+      color: #d6e6da;
+      font-size: 0.88rem;
+    }
+    .lightbox__caption strong {
+      font-family: "Playfair Display", serif;
+      font-size: 1.05rem;
+      color: #fff;
+      font-weight: 600;
+    }
+    .lightbox__caption span {
+      font-size: 0.72rem;
+      color: var(--yellow-300);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+    .lightbox__counter {
+      color: var(--yellow-300);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+    }
+    .lightbox__btn {
+      width: 42px; height: 42px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      transition: background 0.3s ease, transform 0.3s var(--ease);
+    }
+    .lightbox__btn:hover {
+      background: var(--yellow-400);
+      color: var(--ink);
+      transform: scale(1.05);
+    }
+    .lightbox__close {
+      position: absolute;
+      top: -50px; right: 0;
+    }
+    .lightbox__nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+    .lightbox__nav--prev { left: 12px; }
+    .lightbox__nav--next { right: 12px; }
+
+    /* =========================================================
+       17. REVEAL — progressive enhancement
+       Default: fully visible (no JS dependency).
+       Only when JS adds class .js-ready to <html> do we hide
+       elements before animating them in. So images NEVER vanish.
+       ========================================================= */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+      transition-delay: var(--delay, 0s);
+    }
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .js-ready .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js-ready .reveal { opacity: 1; transform: none; }
+      .loader__leaf { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* =========================================================
+       18. RESPONSIVE
+       ========================================================= */
+    @media (max-width: 980px) {
+      .hero { padding-top: 120px; padding-bottom: 70px; }
+      .hero__inner { grid-template-columns: 1fr; }
+      .hero__portrait-wrap { max-width: 460px; margin-inline: auto; width: 100%; }
+      .about__grid { grid-template-columns: 1fr; }
+      .about__media { max-width: 480px; margin-inline: auto; }
+      .skills__grid { grid-template-columns: 1fr 1fr; }
+      .gallery__grid { grid-auto-rows: 150px; }
+      .gallery__item--lg { grid-column: span 12; grid-row: span 2; }
+      .gallery__item--md { grid-column: span 6; }
+      .gallery__item--sm { grid-column: span 6; }
+      .gallery__item--md-bottom { grid-column: span 12; }
+      .project { grid-template-columns: 1fr; }
+      .project__media { max-width: 520px; margin-inline: auto; width: 100%; }
+      .contact { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .nav__menu, .nav__cta { display: none; }
+      .nav__toggle { display: inline-flex; }
+      .nav.is-open .nav__menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 16px; right: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        border-radius: var(--radius-lg);
+        background: rgba(4, 25, 15, 0.95);
+        border: 1px solid var(--line-strong);
+        box-shadow: var(--shadow-lg);
+      }
+      .nav.is-open .nav__menu .nav__link {
+        padding: 11px 14px;
+        text-align: left;
+      }
+      .nav.is-open .nav__cta {
+        display: inline-flex;
+        margin-top: 8px;
+        justify-content: center;
+      }
+      .skills__grid { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr; gap: 22px; }
+      .about__highlights { grid-template-columns: 1fr; }
+      .hero__meta { grid-template-columns: 1fr 1fr; }
+      .lightbox__nav--prev { left: 8px; }
+      .lightbox__nav--next { right: 8px; }
+    }
+  </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
-
-<nav>
-
-<div class="logo">🌱 AgroBerjaya</div>
-
-<div class="menu">
-<a href="#about">Tentang</a>
-<a href="#skills">Skills</a>
-<a href="#gallery">Galeri</a>
-<a href="#project">Project</a>
-<a href="#contact">Kontak</a>
-</div>
-
-</nav>
-
-<!-- HERO -->
-
-<header>
-
-<div class="hero">
-
-<img src="profile.jpg" alt="Profile Yusuf">
-
-<div class="badge">
-Modern Agroteknologi Website
-</div>
-
-<h1>Yusuf Maulana</h1>
-
-<p>
-Semangat belajar, bertani, dan berkembang bersama dunia agroteknologi modern.
-</p>
-
-<a href="#gallery" class="hero-btn btn-primary">
-Lihat Galeri
-</a>
-
-<a href="#contact" class="hero-btn btn-secondary">
-Hubungi Saya
-</a>
-
-</div>
-
-</header>
-
-<!-- ABOUT -->
-
-<section id="about">
-
-<h2 class="section-title">Tentang Saya</h2>
-
-<p class="section-subtitle">
-Saya memiliki ketertarikan dalam bidang agroteknologi dan kegiatan budidaya tanaman.
-</p>
-
-<div class="about">
-
-<div class="about-image">
-<img src="foto-bersama.jpg" alt="">
-</div>
-
-<div class="about-content">
-
-<h3>Halo, Saya Yusuf 👋</h3>
-
-<p>
-Saya menyukai kegiatan praktik agroteknologi, terutama dalam proses budidaya tanaman kangkung mulai dari persiapan media tanam, penyiraman, hingga penanaman benih. Saya percaya bahwa pertanian modern membutuhkan ketelitian, semangat, dan proses belajar yang terus berkembang.
-</p>
-
-<div class="stats">
-
-<div class="stat">
-<h2>🌱</h2>
-<p>Budidaya Tanaman</p>
-</div>
-
-<div class="stat">
-<h2>💧</h2>
-<p>Perawatan Media</p>
-</div>
-
-<div class="stat">
-<h2>🧪</h2>
-<p>Agroteknologi</p>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- SKILLS -->
-
-<section id="skills">
-
-<h2 class="section-title">Skills</h2>
-
-<p class="section-subtitle">
-Kemampuan dan pengalaman saya dalam bidang agroteknologi.
-</p>
-
-<div class="skills">
-
-<div class="skill-card">
-
-<div class="skill-icon">🌱</div>
-
-<h3>Budidaya Tanaman</h3>
-
-<p>
-Memahami proses dasar budidaya tanaman mulai dari persiapan hingga perawatan.
-</p>
-
-</div>
-
-<div class="skill-card">
-
-<div class="skill-icon">🧪</div>
-
-<h3>Praktik Agroteknologi</h3>
-
-<p>
-Memiliki pengalaman praktik dalam kegiatan pertanian modern dan pengelolaan tanaman.
-</p>
-
-</div>
-
-<div class="skill-card">
-
-<div class="skill-icon">💧</div>
-
-<h3>Perawatan Tanaman</h3>
-
-<p>
-Konsisten menjaga kelembaban dan pertumbuhan tanaman agar berkembang optimal.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- GALLERY -->
-
-<section id="gallery">
-
-<h2 class="section-title">Galeri Kegiatan</h2>
-
-<p class="section-subtitle">
-Dokumentasi kegiatan praktik agroteknologi dan budidaya tanaman.
-</p>
-
-<div class="gallery">
-
-<div class="gallery-item">
-
-<img src="menanam-benih.jpg" alt="">
-
-<div class="overlay">
-<h3>Menanam Benih Kangkung</h3>
-<p>Proses awal penanaman benih kangkung.</p>
-</div>
-
-</div>
-
-<div class="gallery-item">
-
-<img src="membuat-lubang.jpg" alt="">
-
-<div class="overlay">
-<h3>Membuat Lubang Tanam</h3>
-<p>Persiapan media tanam sebelum benih dimasukkan.</p>
-</div>
-
-</div>
-
-<div class="gallery-item">
-
-<img src="penyiraman.jpg" alt="">
-
-<div class="overlay">
-<h3>Penyiraman Awal</h3>
-<p>Penyiraman media sebelum benih ditanam.</p>
-</div>
-
-</div>
-
-<div class="gallery-item">
-
-<img src="foto-bersama.jpg" alt="">
-
-<div class="overlay">
-<h3>Foto Bersama</h3>
-<p>Dokumentasi kegiatan praktik agroteknologi.</p>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- PROJECT -->
-
-<section id="project">
-
-<h2 class="section-title">Project</h2>
-
-<p class="section-subtitle">
-Project sederhana yang saya kerjakan dalam bidang budidaya tanaman.
-</p>
-
-<div class="project-box">
-
-<h2>Project Kangkung 🥬</h2>
-
-<p>
-Project ini berfokus pada proses budidaya kangkung mulai dari pembuatan lubang tanam, penyiraman media, hingga penanaman benih sebagai bagian dari praktik agroteknologi modern.
-</p>
-
-</div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact">
-
-<h2 class="section-title">Kontak</h2>
-
-<p class="section-subtitle">
-Terbuka untuk diskusi dan berbagi pengalaman tentang dunia agroteknologi.
-</p>
-
-<div class="contact-box">
-
-<h2>📞 Hubungi Saya</h2>
-
-<p>
-Mari terhubung dan berbagi pengalaman tentang budidaya tanaman dan agroteknologi.
-</p>
-
-<a href="https://wa.me/6285219314984" class="contact-btn">
-WhatsApp: 085219314984
-</a>
-
-</div>
-
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-
-<p>
-© 2026 Yusuf Maulana — AgroBerjaya 🌱
-</p>
-
-</footer>
-
+  <!-- ============================ LOADER ============================ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__leaf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2C7 6 4 10 4 14a8 8 0 0 0 16 0c0-4-3-8-8-12Z"/>
+        <path d="M12 22V10"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ============================ AMBIENT (static) ============================ -->
+  <div class="ambient" aria-hidden="true"></div>
+
+  <!-- ============================ SCROLL PROGRESS ============================ -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ============================ NAVBAR ============================ -->
+  <header class="nav" id="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="#home" class="brand" aria-label="AgroBerjaya — Yusuf Maulana">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2C7 6 4 10 4 14a8 8 0 0 0 16 0c0-4-3-8-8-12Z"/>
+              <path d="M12 22V10"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">AgroBerjaya</span>
+            <span class="brand__tag">Yusuf Maulana</span>
+          </span>
+        </a>
+
+        <nav class="nav__menu" aria-label="Navigasi utama">
+          <a href="#home" class="nav__link is-active">Beranda</a>
+          <a href="#about" class="nav__link">Tentang</a>
+          <a href="#skills" class="nav__link">Skills</a>
+          <a href="#gallery" class="nav__link">Galeri</a>
+          <a href="#project" class="nav__link">Project</a>
+          <a href="#contact" class="nav__link">Kontak</a>
+        </nav>
+
+        <a href="#contact" class="btn btn--ghost nav__cta">
+          Hubungi
+          <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+
+        <button class="nav__toggle" aria-label="Buka menu" aria-expanded="false" id="navToggle">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <span class="eyebrow reveal">Agroteknologi · Budidaya Modern</span>
+          <h1 class="hero__title reveal" style="--delay:.05s">
+            Menumbuhkan Masa Depan dengan
+            <span class="accent">AgroBerjaya</span><span class="italic">.</span>
+          </h1>
+          <p class="hero__sub reveal" style="--delay:.1s">
+            Saya <strong>Yusuf Maulana</strong> — mahasiswa Agroteknologi yang fokus pada
+            budidaya tanaman dan praktik agroteknologi modern. Setiap helai daun adalah hasil
+            dari ketelitian, semangat, dan proses belajar yang terus berkembang.
+          </p>
+          <div class="hero__actions reveal" style="--delay:.15s">
+            <a href="#project" class="btn">
+              Lihat Project
+              <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost">
+              Hubungi Saya
+              <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+
+          <div class="hero__meta reveal" style="--delay:.2s">
+            <div class="meta-card">
+              <div class="meta-card__num">100<span style="font-size:1rem;">%</span></div>
+              <div class="meta-card__label">Praktik Lapangan</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-card__num">3+</div>
+              <div class="meta-card__label">Bidang Skill</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-card__num">∞</div>
+              <div class="meta-card__label">Semangat Belajar</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__portrait-wrap reveal" style="--delay:.1s">
+          <div class="hero__portrait">
+            <img src="profile.jpg" alt="Foto profil Yusuf Maulana" />
+            <div class="hero__portrait-badge">
+              <strong>Yusuf Maulana</strong>
+              <span>Agroteknologi · 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ABOUT ============================ -->
+  <section class="section section--alt" id="about">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__media reveal">
+          <img src="foto-bersama.jpg" alt="Foto kegiatan praktik agroteknologi bersama" />
+          <div class="about__chip">
+            <div class="about__chip-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m17.66 12.34 1.41-1.41"/><path d="M22 22H2"/><path d="m8 22 4-10 4 10"/>
+              </svg>
+            </div>
+            <div class="about__chip-text">
+              <strong>Praktik Langsung</strong>
+              Mengasah ketelitian di lapangan
+            </div>
+          </div>
+        </div>
+
+        <div class="about__copy reveal" style="--delay:.1s">
+          <span class="eyebrow">Tentang Saya</span>
+          <h2 class="section-title">
+            Belajar dari Tanah, <span class="italic accent">Tumbuh Bersama</span> Tanaman.
+          </h2>
+          <p>
+            Saya menyukai kegiatan praktik agroteknologi, terutama dalam proses budidaya tanaman
+            kangkung mulai dari persiapan media tanam, penyiraman, hingga penanaman benih.
+            Saya percaya bahwa pertanian modern membutuhkan ketelitian, semangat, dan proses belajar
+            yang terus berkembang.
+          </p>
+          <p>
+            Lewat <strong>AgroBerjaya</strong>, saya mendokumentasikan setiap proses — dari teknik
+            dasar hingga penerapan praktik modern — agar pengalaman ini bisa menjadi inspirasi
+            sekaligus arsip belajar yang konsisten.
+          </p>
+
+          <div class="about__highlights">
+            <div class="about__highlight">
+              <strong>Bidang</strong>
+              <span>Agroteknologi · Budidaya Tanaman</span>
+            </div>
+            <div class="about__highlight">
+              <strong>Fokus</strong>
+              <span>Praktik &amp; Perawatan Tanaman</span>
+            </div>
+            <div class="about__highlight">
+              <strong>Pendekatan</strong>
+              <span>Modern, Telaten, Konsisten</span>
+            </div>
+            <div class="about__highlight">
+              <strong>Lokasi</strong>
+              <span>Indonesia · Tersedia Online</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SKILLS ============================ -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">Skills</span>
+        <h2 class="section-title">Keahlian yang <span class="italic accent">Saya Asah</span></h2>
+        <p class="section-lead">
+          Tiga pilar utama yang membentuk pendekatan saya terhadap pertanian modern — terbentuk
+          dari praktik nyata, bukan sekadar teori di atas kertas.
+        </p>
+      </div>
+
+      <div class="skills__grid">
+        <article class="skill reveal" style="--delay:.05s">
+          <div class="skill__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2C8 6 5 10 5 14a7 7 0 0 0 14 0c0-4-3-8-7-12Z"/>
+              <path d="M12 22V12"/>
+            </svg>
+          </div>
+          <h3 class="skill__title">Budidaya Tanaman</h3>
+          <p class="skill__desc">Memahami proses dasar budidaya tanaman mulai dari persiapan hingga perawatan.</p>
+          <div class="skill__bar"><span class="skill__bar-fill" data-fill="92"></span></div>
+          <div class="skill__meta"><span>Tingkat</span><span>92%</span></div>
+        </article>
+
+        <article class="skill reveal" style="--delay:.15s">
+          <div class="skill__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>
+            </svg>
+          </div>
+          <h3 class="skill__title">Praktik Agroteknologi</h3>
+          <p class="skill__desc">Memiliki pengalaman praktik dalam kegiatan pertanian modern dan pengelolaan tanaman.</p>
+          <div class="skill__bar"><span class="skill__bar-fill" data-fill="88"></span></div>
+          <div class="skill__meta"><span>Tingkat</span><span>88%</span></div>
+        </article>
+
+        <article class="skill reveal" style="--delay:.25s">
+          <div class="skill__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s-7-5-7-12a7 7 0 0 1 14 0c0 7-7 12-7 12Z"/>
+              <path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+            </svg>
+          </div>
+          <h3 class="skill__title">Perawatan Tanaman</h3>
+          <p class="skill__desc">Konsisten menjaga kelembaban dan pertumbuhan tanaman agar berkembang optimal.</p>
+          <div class="skill__bar"><span class="skill__bar-fill" data-fill="90"></span></div>
+          <div class="skill__meta"><span>Tingkat</span><span>90%</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ GALLERY ============================ -->
+  <section class="section section--alt" id="gallery">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">Galeri Kegiatan</span>
+        <h2 class="section-title">Momen <span class="italic accent">Praktik Lapangan</span></h2>
+        <p class="section-lead">
+          Sekilas dokumentasi langsung dari proses budidaya kangkung — dari persiapan media tanam
+          hingga foto bersama setelah praktik. Klik untuk membuka lightbox.
+        </p>
+      </div>
+
+      <div class="gallery__grid" id="galleryGrid">
+        <button class="gallery__item gallery__item--lg reveal" type="button" data-lightbox data-src="menanam-benih.jpg" data-title="Menanam Benih Kangkung" data-sub="Tahap penanaman">
+          <img src="menanam-benih.jpg" alt="Kegiatan menanam benih kangkung" loading="lazy" />
+          <div class="gallery__caption">
+            <div>
+              <h4>Menanam Benih Kangkung</h4>
+              <span>Tahap penanaman</span>
+            </div>
+            <span class="gallery__caption-tag" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 17 10-10"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </button>
+
+        <button class="gallery__item gallery__item--md reveal" type="button" data-lightbox data-src="membuat-lubang.jpg" data-title="Membuat Lubang Tanam" data-sub="Persiapan media" style="--delay:.06s">
+          <img src="membuat-lubang.jpg" alt="Membuat lubang tanam pada media" loading="lazy" />
+          <div class="gallery__caption">
+            <div>
+              <h4>Membuat Lubang Tanam</h4>
+              <span>Persiapan media</span>
+            </div>
+            <span class="gallery__caption-tag" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 17 10-10"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </button>
+
+        <button class="gallery__item gallery__item--md reveal" type="button" data-lightbox data-src="penyiraman.jpg" data-title="Penyiraman Awal" data-sub="Membasahi media tanam" style="--delay:.12s">
+          <img src="penyiraman.jpg" alt="Penyiraman media tanam sebelum benih ditanam" loading="lazy" />
+          <div class="gallery__caption">
+            <div>
+              <h4>Penyiraman Awal</h4>
+              <span>Membasahi media tanam</span>
+            </div>
+            <span class="gallery__caption-tag" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 17 10-10"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </button>
+
+        <button class="gallery__item gallery__item--md-bottom reveal" type="button" data-lightbox data-src="foto-bersama.jpg" data-title="Foto Bersama" data-sub="Akhir kegiatan" style="--delay:.18s">
+          <img src="foto-bersama.jpg" alt="Foto bersama setelah praktik agroteknologi" loading="lazy" />
+          <div class="gallery__caption">
+            <div>
+              <h4>Foto Bersama</h4>
+              <span>Akhir kegiatan</span>
+            </div>
+            <span class="gallery__caption-tag" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 17 10-10"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </button>
+
+        <button class="gallery__item gallery__item--sm reveal" type="button" data-lightbox data-src="profile.jpg" data-title="Yusuf Maulana" data-sub="Profil singkat" style="--delay:.24s">
+          <img src="profile.jpg" alt="Foto profil Yusuf Maulana" loading="lazy" />
+          <div class="gallery__caption">
+            <div>
+              <h4>Yusuf Maulana</h4>
+              <span>Profil singkat</span>
+            </div>
+            <span class="gallery__caption-tag" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 17 10-10"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PROJECT ============================ -->
+  <section class="section" id="project">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Project Unggulan</span>
+        <h2 class="section-title">Praktik <span class="italic accent">Budidaya Kangkung</span></h2>
+        <p class="section-lead">
+          Project agroteknologi modern yang menekankan ketelitian setiap tahap — dari membuat
+          lubang tanam, menyiram media, sampai menanam benih dengan presisi.
+        </p>
+      </div>
+
+      <article class="project reveal">
+        <div class="project__media">
+          <img src="menanam-benih.jpg" alt="Praktik menanam benih kangkung" loading="lazy" />
+          <span class="project__media-tag">Project Kangkung</span>
+          <div class="project__media-meta">
+            <strong>Yusuf Maulana</strong>
+            <span>Agroteknologi · 2025</span>
+          </div>
+        </div>
+
+        <div class="project__body">
+          <span class="eyebrow">Field Study · 2025</span>
+          <h3 class="project__title">Project Kangkung — Dari Media Tanam ke Tunas Pertama</h3>
+          <p class="project__desc">
+            Praktik budidaya kangkung mulai dari pembuatan lubang tanam, penyiraman media,
+            hingga penanaman benih sebagai bagian dari praktik agroteknologi modern. Setiap
+            langkah dilakukan dengan tekun agar tanaman dapat tumbuh sehat, merata, dan optimal.
+          </p>
+
+          <div class="project__steps">
+            <div class="project__step">
+              <h5>01 · Membuat Lubang Tanam</h5>
+              <p>Menentukan jarak dan kedalaman ideal pada media agar benih tumbuh seragam.</p>
+            </div>
+            <div class="project__step">
+              <h5>02 · Penyiraman Media</h5>
+              <p>Membasahi media tanam terlebih dahulu untuk menjaga kelembaban awal benih.</p>
+            </div>
+            <div class="project__step">
+              <h5>03 · Penanaman Benih</h5>
+              <p>Menanam benih kangkung dengan teliti, lalu menutupnya dengan media halus.</p>
+            </div>
+          </div>
+
+          <div class="project__tags">
+            <span class="project__tag">Budidaya</span>
+            <span class="project__tag">Agroteknologi</span>
+            <span class="project__tag">Praktik Modern</span>
+            <span class="project__tag">Kangkung</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section class="section section--alt" id="contact">
+    <div class="container">
+      <div class="contact">
+        <div class="contact__copy reveal">
+          <span class="eyebrow">Hubungi Saya</span>
+          <h2 class="section-title">
+            Ayo <span class="italic accent">Berkolaborasi</span> di Bidang Pertanian Modern
+          </h2>
+          <p class="contact__lead">
+            Tertarik berdiskusi soal budidaya, praktik agroteknologi, atau kerja sama project
+            pertanian? Kirim pesan melalui WhatsApp — saya akan dengan senang hati membalas.
+          </p>
+
+          <ul class="contact__list">
+            <li class="contact__item">
+              <span class="contact__item-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </span>
+              <div>
+                <strong>WhatsApp</strong>
+                <span>+62 852-1931-4984</span>
+              </div>
+            </li>
+            <li class="contact__item">
+              <span class="contact__item-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <strong>Lokasi</strong>
+                <span>Indonesia · Tersedia Online</span>
+              </div>
+            </li>
+            <li class="contact__item">
+              <span class="contact__item-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div>
+                <strong>Respon</strong>
+                <span>Senin – Jumat · 09.00 – 21.00</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="contact__card reveal" style="--delay:.1s">
+          <h3>Hubungi Lewat WhatsApp</h3>
+          <p>Diskusi cepat, langsung, dan ramah. Klik tombol di bawah untuk memulai percakapan.</p>
+          <a class="btn btn--wa" href="https://wa.me/6285219314984" target="_blank" rel="noopener">
+            Chat WhatsApp
+            <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--green" href="#project">
+            Lihat Project
+            <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a href="#home" class="brand" aria-label="AgroBerjaya">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C7 6 4 10 4 14a8 8 0 0 0 16 0c0-4-3-8-8-12Z"/>
+                <path d="M12 22V10"/>
+              </svg>
+            </span>
+            <span class="brand__text">
+              <span class="brand__name">AgroBerjaya</span>
+              <span class="brand__tag">Yusuf Maulana</span>
+            </span>
+          </a>
+          <p>Portfolio agroteknologi yang fokus pada budidaya tanaman dan praktik modern. Tumbuh bersama setiap helai daun.</p>
+        </div>
+
+        <div class="footer__col">
+          <h5>Navigasi</h5>
+          <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#gallery">Galeri</a></li>
+            <li><a href="#project">Project</a></li>
+            <li><a href="#contact">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h5>Skill Utama</h5>
+          <ul>
+            <li><a href="#skills">Budidaya Tanaman</a></li>
+            <li><a href="#skills">Praktik Agroteknologi</a></li>
+            <li><a href="#skills">Perawatan Tanaman</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h5>Hubungi</h5>
+          <ul>
+            <li><a href="https://wa.me/6285219314984" target="_blank" rel="noopener">WhatsApp +62 852-1931-4984</a></li>
+            <li><a href="#contact">Form Kontak</a></li>
+            <li><a href="#project">Project Kangkung</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>&copy; <span id="year"></span> AgroBerjaya · Yusuf Maulana. Semua hak dilindungi.</span>
+        <span>Crafted with <span class="footer__heart">&#9733;</span> untuk pertanian modern.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================ LIGHTBOX ============================ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="lightbox__inner">
+      <button class="lightbox__btn lightbox__close" id="lightboxClose" aria-label="Tutup">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="lightbox__frame">
+        <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+        <button class="lightbox__btn lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Sebelumnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="lightbox__btn lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Selanjutnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="lightbox__caption">
+        <div>
+          <strong id="lightboxTitle">Title</strong>
+          <span id="lightboxSub">Sub</span>
+        </div>
+        <span class="lightbox__counter" id="lightboxCounter">01 / 05</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    /* ===================== HELPERS ===================== */
+    var $  = function (s, ctx) { return (ctx || document).querySelector(s); };
+    var $$ = function (s, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(s)); };
+    var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+
+    /* ===================== LOADER (multi safety net) ===================== */
+    (function () {
+      var loader = document.getElementById("loader");
+      if (!loader) return;
+      var hidden = false;
+      function hide() {
+        if (hidden) return;
+        hidden = true;
+        loader.classList.add("is-hidden");
+        loader.classList.add("is-done");
+        setTimeout(function () { loader.style.display = "none"; }, 700);
+      }
+      if (document.readyState === "complete" || document.readyState === "interactive") {
+        setTimeout(hide, 250);
+      } else {
+        document.addEventListener("DOMContentLoaded", function () { setTimeout(hide, 250); }, { once: true });
+      }
+      window.addEventListener("load", function () { setTimeout(hide, 100); }, { once: true });
+      setTimeout(hide, 2000); // hard timeout — never trap user
+      window.addEventListener("scroll",       hide, { once: true, passive: true });
+      window.addEventListener("touchstart",   hide, { once: true, passive: true });
+      window.addEventListener("pointerdown",  hide, { once: true, passive: true });
+    })();
+
+    /* ===================== GLOBAL ERROR SAFETY =====================
+       If anything throws after this point, force loader off and
+       reveal everything. Content visibility > broken animation. */
+    window.addEventListener("error", function () {
+      try {
+        var l = document.getElementById("loader");
+        if (l) { l.classList.add("is-hidden"); l.style.display = "none"; }
+        var nodes = document.querySelectorAll(".reveal");
+        for (var i = 0; i < nodes.length; i++) nodes[i].classList.add("is-visible");
+        document.documentElement.classList.remove("js-ready");
+      } catch (e) { /* nothing else we can do */ }
+    });
+
+    /* ===================== PROGRESSIVE ENHANCEMENT FLAG =====================
+       Only AFTER this class is set does .reveal start hidden in CSS.
+       If JS fails before this point, content stays visible. */
+    document.documentElement.classList.add("js-ready");
+
+    /* Hard fallback: if IO doesn't fire for any reason, reveal all after 1.5s. */
+    setTimeout(function () {
+      $$(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
+    }, 1500);
+
+    /* ===================== YEAR ===================== */
+    try {
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    } catch (e) {}
+
+    /* ===================== SCROLL PROGRESS + NAV STATE ===================== */
+    var nav      = document.getElementById("nav");
+    var progress = document.getElementById("scrollProgress");
+    function onScroll() {
+      var y = window.scrollY || document.documentElement.scrollTop;
+      if (nav) nav.classList.toggle("is-scrolled", y > 24);
+      if (progress) {
+        var h = document.documentElement;
+        var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+        progress.style.transform = "scaleX(" + clamp(p, 0, 1) + ")";
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    /* ===================== MOBILE NAV ===================== */
+    var navToggle = document.getElementById("navToggle");
+    if (navToggle && nav) {
+      navToggle.addEventListener("click", function () {
+        var open = nav.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    $$(".nav__link, .nav__cta").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (nav && nav.classList.contains("is-open")) {
+          nav.classList.remove("is-open");
+          if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    /* ===================== ACTIVE NAV (IntersectionObserver) ===================== */
+    if ("IntersectionObserver" in window) {
+      try {
+        var sections = $$("section[id]");
+        var navLinks = $$(".nav__link");
+        function setActive(id) {
+          navLinks.forEach(function (a) {
+            a.classList.toggle("is-active", a.getAttribute("href") === "#" + id);
+          });
+        }
+        var navIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) setActive(e.target.id);
+          });
+        }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+        sections.forEach(function (s) { navIO.observe(s); });
+      } catch (e) {}
+    }
+
+    /* ===================== REVEAL ON SCROLL ===================== */
+    if ("IntersectionObserver" in window) {
+      try {
+        var revealIO = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              obs.unobserve(e.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+        $$(".reveal").forEach(function (el) { revealIO.observe(el); });
+      } catch (e) {
+        $$(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
+      }
+    } else {
+      $$(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
+    }
+
+    /* ===================== SKILL BARS ===================== */
+    if ("IntersectionObserver" in window) {
+      try {
+        var fillIO = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var fill = e.target;
+            var val = clamp(parseFloat(fill.getAttribute("data-fill")) || 0, 0, 100);
+            requestAnimationFrame(function () { fill.style.width = val + "%"; });
+            obs.unobserve(fill);
+          });
+        }, { threshold: 0.4 });
+        $$(".skill__bar-fill[data-fill]").forEach(function (f) { fillIO.observe(f); });
+      } catch (e) {
+        $$(".skill__bar-fill[data-fill]").forEach(function (f) {
+          f.style.width = (parseFloat(f.getAttribute("data-fill")) || 0) + "%";
+        });
+      }
+    } else {
+      $$(".skill__bar-fill[data-fill]").forEach(function (f) {
+        f.style.width = (parseFloat(f.getAttribute("data-fill")) || 0) + "%";
+      });
+    }
+
+    /* ===================== LIGHTBOX ===================== */
+    var lightbox      = document.getElementById("lightbox");
+    var lightboxImg   = document.getElementById("lightboxImg");
+    var lightboxTitle = document.getElementById("lightboxTitle");
+    var lightboxSub   = document.getElementById("lightboxSub");
+    var lightboxCount = document.getElementById("lightboxCounter");
+    var lbItems       = $$("[data-lightbox]");
+    var lbIndex = 0;
+
+    function openLightbox(i) {
+      if (!lightbox) return;
+      var data = lbItems[i];
+      if (!data) return;
+      lbIndex = i;
+      if (lightboxImg) {
+        lightboxImg.src = data.getAttribute("data-src") || "";
+        lightboxImg.alt = data.getAttribute("data-title") || "";
+      }
+      if (lightboxTitle) lightboxTitle.textContent = data.getAttribute("data-title") || "";
+      if (lightboxSub)   lightboxSub.textContent   = data.getAttribute("data-sub")   || "";
+      if (lightboxCount) {
+        lightboxCount.textContent =
+          String(i + 1).padStart(2, "0") + " / " + String(lbItems.length).padStart(2, "0");
+      }
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+    function navLightbox(dir) {
+      if (!lbItems.length) return;
+      openLightbox((lbIndex + dir + lbItems.length) % lbItems.length);
+    }
+
+    if (lightbox) {
+      lbItems.forEach(function (el, i) {
+        el.addEventListener("click", function () { openLightbox(i); });
+      });
+      var lbClose = document.getElementById("lightboxClose");
+      var lbPrev  = document.getElementById("lightboxPrev");
+      var lbNext  = document.getElementById("lightboxNext");
+      if (lbClose) lbClose.addEventListener("click", closeLightbox);
+      if (lbPrev)  lbPrev.addEventListener("click",  function () { navLightbox(-1); });
+      if (lbNext)  lbNext.addEventListener("click",  function () { navLightbox( 1); });
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!lightbox.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") navLightbox(-1);
+        else if (e.key === "ArrowRight") navLightbox(1);
+      });
+    }
+  </script>
 </body>
 </html>
